@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Detailed project report for converting AI Network Traffic Analyzer into a mobile application.">
+<title>AI Network Traffic Analyzer – Mobile App Conversion Report</title>
+<style>
+:root{--navy:#12304a;--teal:#087e75;--ink:#243447;--muted:#617286;--line:#dce5ed;--paper:#fff;--bg:#eef3f7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 Inter,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#0d2439,#155b64);color:#fff;padding:42px 22px}
+.hero{max-width:1000px;margin:auto}
+.eyebrow{letter-spacing:2px;text-transform:uppercase;font-size:12px;color:#8ee4d1;font-weight:700}
+header h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:10px 0}
+header p{max-width:760px;color:#d6e7ef;margin:10px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.meta span{border:1px solid #ffffff45;border-radius:30px;padding:6px 12px;font-size:12px}
+.layout{max-width:1100px;margin:28px auto;padding:0 18px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px;align-items:start}
+nav{position:sticky;top:18px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;max-height:calc(100vh - 36px);overflow:auto}
+nav strong{display:block;color:var(--navy);margin-bottom:10px}
+nav a{display:block;color:var(--muted);text-decoration:none;font-size:13px;padding:5px 0}
+nav a:hover{color:var(--teal)}
+main{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,48px);min-width:0;box-shadow:0 8px 28px #17324a0b}
+h2{color:var(--navy);font-size:25px;line-height:1.25;margin:36px 0 12px;padding-bottom:9px;border-bottom:2px solid #e6eef3}
+h2:first-child{margin-top:0}
+h3{color:var(--teal);font-size:18px;margin:24px 0 8px}
+h4{color:var(--navy)}
+p{margin:8px 0 14px}
+ul,ol{padding-left:24px}
+li{margin:5px 0}
+.table-wrap{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line);border-radius:9px}
+table{width:100%;border-collapse:collapse;min-width:540px;font-size:14px}
+th{background:var(--navy);color:white;text-align:left;font-weight:650}
+td,th{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f5f8fa}
+tr:last-child td{border-bottom:0}
+.caption{color:var(--muted);font-size:12px;text-align:center}
+.cover-title{color:var(--navy);font-size:30px}
+pre{overflow:auto;background:#0e1c2b;color:#e4edf5;padding:16px;border-radius:9px;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:26px}
+.note{border-left:4px solid #e2a63b;background:#fff8e8;padding:13px 16px;border-radius:4px;margin:18px 0}
+@media(max-width:800px){.layout{grid-template-columns:1fr}nav{position:static;max-height:none}nav a{display:inline-block;margin-right:12px}main{padding:22px 18px}}
+@media print{body{background:#fff}header{padding:24px}.layout{display:block;margin:0;max-width:none}nav{display:none}main{border:0;box-shadow:none;padding:0}h2{break-after:avoid}table{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div class="eyebrow">Project Conversion Report · Academic Year 2026–2027</div>
+<h1>AI Network Traffic Analyzer</h1>
+<p>Conversion of a Web-Based Dashboard into a Mobile Application</p>
+<div class="meta"><span>Mobile application report</span><span>Android-first approach</span><span>HTML · CSS · JavaScript · Capacitor</span></div>
+</div></header>
+<div class="layout">
+<nav aria-label="Report contents"><strong>Report contents</strong>
+<a href="#document-purpose-and-project-baseline">Project baseline</a>
+<a href="#1-abstract">1. Abstract</a>
+<a href="#2-existing-web-application-analysis">2. Existing application</a>
+<a href="#3-project-objectives">3. Objectives</a>
+<a href="#4-recommended-mobile-conversion-approach">4. Conversion approach</a>
+<a href="#5-proposed-mobile-application-architecture">5. Architecture</a>
+<a href="#6-mobile-screens-and-functional-requirements">6. Mobile screens</a>
+<a href="#7-user-interaction-and-navigation">7. Navigation</a>
+<a href="#8-development-procedure">8. Development procedure</a>
+<a href="#9-example-project-structure">9. Project structure</a>
+<a href="#10-backend-and-ai-integration-plan">10. Backend and AI</a>
+<a href="#11-security-privacy-and-permission-considerations">11. Security</a>
+<a href="#12-testing-strategy">12. Testing</a>
+<a href="#13-limitations-and-risks">13. Limitations</a>
+<a href="#14-expected-outcome">14. Expected outcome</a>
+<a href="#15-future-enhancements">15. Future work</a>
+<a href="#16-conclusion">16. Conclusion</a>
+<a href="#17-references">17. References</a>
+</nav>
+<main><p><strong>PROJECT CONVERSION REPORT</strong></p>
+<p><strong>AI NETWORK TRAFFIC<br>ANALYZER</strong></p>
+<p><em>Conversion of a Web-Based Dashboard into a Mobile Application</em></p>
+<p>Submitted by: ______________________________</p>
+<p>Roll number: ______________________________</p>
+<p>Department: ______________________________</p>
+<p>College / Institution: ______________________________</p>
+<p>Project guide: ______________________________</p>
+<p>Academic year: 2026–2027</p>
+<h2 id="document-purpose-and-project-baseline">Document purpose and project baseline</h2>
+<p>This report explains how the supplied AI Network Traffic Analyzer web project can be adapted into a mobile application. It is based on the supplied ZIP project containing index.html, style.css and script.js. The recommended implementation is an Android-first hybrid application using Capacitor, which packages the existing web interface inside a native mobile application shell while allowing selected native capabilities to be added later.</p>
+<p>Important baseline clarification: the supplied project is currently a browser-based demonstration dashboard. Its displayed traffic values are simulated, the port scanner shows illustrative sample results, and the alerts are example entries. The supplied code does not capture live network packets, scan a real host, collect actual device CPU values, or run an AI/ML detection model. The mobile conversion by itself does not add those capabilities; they require separate native or backend engineering.</p>
+<h2 id="1-abstract">1. Abstract</h2>
+<p>The AI Network Traffic Analyzer is intended to provide users with a convenient view of network activity and security events. The existing web application presents summary statistics, a traffic chart, TCP/UDP/HTTP counters, a TCP port-scan demonstration, a device inventory and a security-alert list. This project proposes converting that web interface into a mobile application so that the dashboard can be opened and used on a smartphone or tablet. A hybrid approach is recommended because it reuses the current HTML, CSS and JavaScript, reduces redevelopment effort, and provides a route to native Android functionality. The first mobile release should preserve the current demonstration behaviour, clearly label simulated information, and use responsive touch-friendly layouts. A later release may connect to a secured monitoring backend for real traffic data and optional AI-based anomaly detection.</p>
+<h2 id="2-existing-web-application-analysis">2. Existing web application analysis</h2>
+<div class="table-wrap"><table><tr><th>Existing component</th><th>Current behaviour in supplied code</th><th>Mobile adaptation</th></tr><tr><td>Dashboard summary</td><td>Shows packets/sec, bandwidth, connected devices and threat-alert counters.</td><td>Use compact statistic cards in a 2-column or vertically stacked layout.</td></tr><tr><td>Traffic analyzer</td><td>Draws a simulated traffic line chart and displays TCP, UDP and HTTP counters.</td><td>Keep chart responsive; provide readable labels and sufficient touch/visual contrast.</td></tr><tr><td>TCP port scanner</td><td>Accepts an IPv4 address and port range, then filters a fixed set of sample port results.</td><td>Use mobile numeric keyboards, validation and a clear &#x27;demo only&#x27; label.</td></tr><tr><td>Device monitoring</td><td>Displays sample router, server and workstation rows with IP, CPU and status.</td><td>Convert wide table into device cards or a horizontally scrollable table.</td></tr><tr><td>Security alerts</td><td>Displays three illustrative security events and supports clearing the demo list.</td><td>Use a chronological alert list with severity labels and accessible status text.</td></tr><tr><td>Monitoring controls</td><td>Pause/resume toggles simulated dashboard updates.</td><td>Retain a large touch target and make paused state obvious.</td></tr></table></div>
+<p>The JavaScript currently updates selected statistics on a timer and redraws the canvas chart. This is a browser-side simulation, not a network telemetry collector. The device count and alert count are not connected to live discovery or a security engine.</p>
+<h2 id="3-project-objectives">3. Project objectives</h2>
+<ul><li>Package the existing web dashboard as an installable mobile application.</li>
+<li>Retain the current monitoring sections and their main interactions.</li>
+<li>Improve usability on small screens through responsive layouts and touch-friendly controls.</li>
+<li>Provide a maintainable structure that can later connect to a backend API.</li>
+<li>Clearly distinguish sample/demo information from verified live network measurements.</li>
+<li>Plan privacy, permissions and security controls before adding device discovery or packet inspection.</li>
+<li>Create a foundation for future real-time monitoring and AI-based anomaly detection.</li>
+</ul><h2 id="4-recommended-mobile-conversion-approach">4. Recommended mobile conversion approach</h2>
+<h3>4.1 Recommended option: hybrid app with Capacitor</h3>
+<p>Capacitor is recommended for an Android-first conversion because the current project is already built with standard HTML, CSS and JavaScript. The existing web files can be placed in a mobile app project and displayed in an Android WebView managed by the Capacitor runtime. This avoids rewriting the entire user interface in a native UI framework. Native plugins can be introduced only where required.</p>
+<div class="table-wrap"><table><tr><th>Approach</th><th>Advantages</th><th>Trade-offs</th></tr><tr><td>Capacitor hybrid app (recommended)</td><td>Reuses current HTML/CSS/JS; relatively quick conversion; can access selected native APIs through plugins.</td><td>Some native features need plugins or custom Android code; WebView behaviour must be tested.</td></tr><tr><td>Native Android (Kotlin)</td><td>Deep Android integration and full control over native UI and services.</td><td>Most screens and interactions need to be rebuilt; higher development effort.</td></tr><tr><td>Progressive Web App (PWA)</td><td>Can be installed from a supported browser; simplest deployment path.</td><td>Not equivalent to a fully packaged native app; device/network inspection capabilities remain limited.</td></tr></table></div>
+<p>This recommendation assumes an Android-first academic project. If iOS support is required, the app and its native capabilities must be separately reviewed for iOS platform restrictions.</p>
+<h2 id="5-proposed-mobile-application-architecture">5. Proposed mobile application architecture</h2>
+<p>The recommended architecture separates the mobile interface from real monitoring and analysis services:</p>
+<div class="table-wrap"><table><tr><th>Layer</th><th>Responsibility</th><th>Suggested technology</th></tr><tr><td>Mobile presentation</td><td>Screens, navigation, cards, chart, forms and alerts.</td><td>Existing HTML, CSS, JavaScript inside Capacitor</td></tr><tr><td>Native bridge</td><td>Access to approved device features and app lifecycle functions.</td><td>Capacitor plugins / Android Kotlin plugin where needed</td></tr><tr><td>API service</td><td>Securely sends and receives monitoring data.</td><td>HTTPS REST API; optional WebSocket for streaming updates</td></tr><tr><td>Monitoring collector</td><td>Collects telemetry from a network where the operator has permission.</td><td>Python service and approved monitoring libraries/tools</td></tr><tr><td>Analysis engine</td><td>Applies rules and optionally a trained anomaly-detection model.</td><td>Python; scikit-learn or another suitable ML framework</td></tr><tr><td>Data storage</td><td>Stores devices, traffic summaries, events and user settings.</td><td>A secured database selected for deployment needs</td></tr></table></div>
+<p>Data flow: authorised network source → monitoring collector → analysis/rules engine → secured API/database → mobile app dashboard. The mobile app should not be treated as a privileged network sensor by default. In many deployments, collection is better performed by an authorised gateway, server or monitoring agent, with the mobile app acting as a viewer and controller.</p>
+<h2 id="6-mobile-screens-and-functional-requirements">6. Mobile screens and functional requirements</h2>
+<div class="table-wrap"><table><tr><th>Screen</th><th>Content and actions</th><th>Mobile design notes</th></tr><tr><td>Splash / launch</td><td>Application name, logo and loading state.</td><td>Short display; no sensitive information.</td></tr><tr><td>Dashboard</td><td>Packets/sec, bandwidth, device count and alert count.</td><td>Two-column cards on larger phones; one column on narrow screens.</td></tr><tr><td>Traffic details</td><td>Traffic chart and TCP, UDP, HTTP summaries.</td><td>Allow chart resizing; include text values for accessibility.</td></tr><tr><td>Port scan demo</td><td>Target IP, start port, end port and sample result list.</td><td>Validate IP and port values; require explicit authorisation before any real scan is added.</td></tr><tr><td>Devices</td><td>Device name, IP address, CPU and status.</td><td>Use cards on narrow screens; show last-seen time when real data exists.</td></tr><tr><td>Alerts</td><td>Severity, title, description, timestamp and review state.</td><td>Use clear severity text/icons, not colour alone.</td></tr><tr><td>Settings</td><td>Monitoring endpoint, refresh interval, theme and privacy information.</td><td>Protect credentials; do not store API secrets in source code.</td></tr></table></div>
+<h2 id="7-user-interaction-and-navigation">7. User interaction and navigation</h2>
+<ul><li>Use a bottom navigation bar with Dashboard, Traffic, Devices, Alerts and Settings.</li>
+<li>Keep the monitoring pause/resume control visible on the dashboard.</li>
+<li>Use touch targets large enough for comfortable tapping and avoid dense desktop-style tables.</li>
+<li>Show loading, empty, offline and error states instead of leaving blank sections.</li>
+<li>Display the time of the last successful data refresh.</li>
+<li>Provide a visible Demo Mode label whenever the app is using simulated values.</li>
+</ul><h2 id="8-development-procedure">8. Development procedure</h2>
+<ul><li><strong>Prepare the web assets: </strong>Keep index.html, style.css and script.js together. Remove unnecessary desktop-only spacing and check the viewport meta tag.</li>
+<li><strong>Create the Capacitor project: </strong>Create a Node.js project, install Capacitor core and CLI, initialise the app with an application ID, and add the Android platform.</li>
+<li><strong>Move web assets into the app web directory: </strong>Copy the web files into the configured web asset directory (commonly named www) and set the Capacitor webDir to match.</li>
+<li><strong>Build and sync: </strong>Run the web build/copy step and Capacitor sync so the Android project receives the latest web assets.</li>
+<li><strong>Open Android project: </strong>Open the generated Android project in Android Studio, configure the application name/icon and run it on an emulator or test phone.</li>
+<li><strong>Adapt for mobile: </strong>Add responsive layouts, bottom navigation, safe-area spacing, mobile input types and touch-friendly controls.</li>
+<li><strong>Connect backend later: </strong>Replace hard-coded demo values with API responses. Add authentication, TLS, error handling and data timestamps.</li>
+<li><strong>Test and package: </strong>Test screen sizes, offline behaviour, navigation, permissions, performance and release signing before distributing the app.</li>
+</ul><h2 id="9-example-project-structure">9. Example project structure</h2>
+<p>ai-network-traffic-analyzer/<br>├── www/<br>│   ├── index.html<br>│   ├── style.css<br>│   ├── script.js<br>│   └── assets/<br>├── android/<br>├── capacitor.config.json<br>├── package.json<br>└── README.md</p>
+<p>The exact generated files and folder names may differ depending on the Capacitor version and project setup. The web asset directory configured in Capacitor must match the actual folder used.</p>
+<h2 id="10-backend-and-ai-integration-plan">10. Backend and AI integration plan</h2>
+<p>To make the project a genuine network analyzer rather than a simulated dashboard, add a separate monitoring service. A typical design is for an authorised collector to gather metadata or packet-derived statistics, aggregate them, and send summaries to an API. The mobile app requests these summaries and displays them. Avoid sending unnecessary packet payloads or personal data to the phone.</p>
+<div class="table-wrap"><table><tr><th>Capability</th><th>Current state</th><th>Work required</th></tr><tr><td>Live packet statistics</td><td>Simulated values in browser JavaScript.</td><td>Implement an authorised collector and API; define metrics and refresh/streaming behaviour.</td></tr><tr><td>Real port scanning</td><td>Sample port list only.</td><td>Implement a controlled scanner on an authorised host/service; add consent, scope limits, rate limits and audit logs.</td></tr><tr><td>Device inventory</td><td>Static example devices.</td><td>Integrate router, gateway or endpoint inventory source; define device identity and last-seen status.</td></tr><tr><td>Security alerts</td><td>Predefined demo messages.</td><td>Create rule-based detection and event storage; define severity and false-positive handling.</td></tr><tr><td>AI anomaly detection</td><td>Not implemented.</td><td>Collect representative labelled/validated data, select features, train/evaluate a model and monitor model performance.</td></tr></table></div>
+<p>An AI model should not be claimed as operational until it has been trained or configured, evaluated on appropriate data, integrated into the analysis pipeline, and shown to produce measurable results. A first practical release can use transparent rules-based alerts before adding machine learning.</p>
+<h2 id="11-security-privacy-and-permission-considerations">11. Security, privacy and permission considerations</h2>
+<ul><li>Only monitor networks and scan hosts for which the project owner has explicit permission.</li>
+<li>Use HTTPS for communication between the mobile app and backend.</li>
+<li>Do not embed passwords, API keys or private certificates in JavaScript or the APK.</li>
+<li>Use Android secure storage for user tokens if login is introduced.</li>
+<li>Request only permissions required by a clearly described feature.</li>
+<li>Explain what network metadata is collected, why it is collected, how long it is retained and who can access it.</li>
+<li>Restrict backend access with authentication, authorisation, rate limits and audit logs.</li>
+<li>Treat device IP addresses and traffic metadata as potentially sensitive information.</li>
+<li>For packet capture on Android, investigate platform-approved mechanisms such as a user-consented VPNService-based design; do not assume an ordinary app can silently capture all device or Wi-Fi traffic.</li>
+<li>Do not perform scans automatically or against arbitrary public IP addresses.</li>
+</ul><h2 id="12-testing-strategy">12. Testing strategy</h2>
+<div class="table-wrap"><table><tr><th>Test area</th><th>Test cases / expected result</th></tr><tr><td>Installation</td><td>App installs, launches and displays the dashboard without a blank screen.</td></tr><tr><td>Responsive UI</td><td>Cards, chart, forms, tables and alerts remain readable on small and large screens.</td></tr><tr><td>Interaction</td><td>Pause/resume, demo scan validation and clear-alert action work as expected.</td></tr><tr><td>Input validation</td><td>Reject malformed IPv4 addresses, invalid ports and start-port values greater than end-port values.</td></tr><tr><td>Lifecycle</td><td>App handles background/foreground transitions and does not show misleading live status.</td></tr><tr><td>Network/API</td><td>When backend is added, test success, timeout, offline, unauthorised and server-error responses.</td></tr><tr><td>Security</td><td>Check secrets are not embedded, transport uses HTTPS and API endpoints enforce access control.</td></tr><tr><td>Performance</td><td>Check chart redraws, memory use, startup time and battery/network consumption.</td></tr><tr><td>Accessibility</td><td>Check readable text, contrast, screen-reader labels and severity labels that do not rely on colour alone.</td></tr></table></div>
+<h2 id="13-limitations-and-risks">13. Limitations and risks</h2>
+<ul><li>A hybrid wrapper converts the web interface into an installable app but does not automatically provide real packet capture or AI analysis.</li>
+<li>Android and iOS impose restrictions on background activity and network visibility.</li>
+<li>Live monitoring requires a trusted data source, backend or approved native integration.</li>
+<li>Network data may be delayed, incomplete or unavailable when the phone is offline.</li>
+<li>Machine learning results depend on data quality and can generate false positives or miss new threats.</li>
+<li>The current demo values must not be presented as real operational measurements.</li>
+</ul><h2 id="14-expected-outcome">14. Expected outcome</h2>
+<p>After the first conversion phase, the project should be installable as an Android application and should present the same principal dashboard functions as the web version. The user should be able to view the sample traffic chart, summary cards, device list and alerts, use the demo port-range form, and pause/resume simulated updates. The interface should fit phone screens and clearly identify all simulated content. A later connected release can display genuine data from an authorised monitoring backend.</p>
+<h2 id="15-future-enhancements">15. Future enhancements</h2>
+<ul><li>User login and role-based access.</li>
+<li>Backend API with live updates using WebSockets or a suitable polling strategy.</li>
+<li>Push notifications for high-priority alerts.</li>
+<li>Historical traffic reports and export to CSV/PDF.</li>
+<li>Authorised device inventory integration.</li>
+<li>Rule-based detection followed by evaluated machine-learning anomaly detection.</li>
+<li>Android home-screen widgets for selected summary metrics.</li>
+<li>iOS build after platform-specific feasibility and permission review.</li>
+</ul><h2 id="16-conclusion">16. Conclusion</h2>
+<p>The supplied AI Network Traffic Analyzer web project can be converted into a mobile application most efficiently by using a hybrid framework such as Capacitor. This approach preserves the existing HTML, CSS and JavaScript interface while making it possible to package and install the dashboard on Android. The conversion should focus first on mobile layout, navigation, usability and accurate demo labelling. Real network monitoring, port scanning and AI-based threat detection are separate engineering features that require authorised data collection, backend services, security controls and proper testing. By following the staged plan in this report, the project can evolve from a browser demonstration into a maintainable mobile network-monitoring application.</p>
+<h2 id="17-references">17. References</h2>
+<ul><li>Capacitor documentation: https://capacitorjs.com/docs</li>
+<li>Android Developers documentation: https://developer.android.com/</li>
+<li>Android VPN guide: https://developer.android.com/develop/connectivity/vpn</li>
+<li>MDN Web Docs – HTML: https://developer.mozilla.org/en-US/docs/Web/HTML</li>
+<li>MDN Web Docs – CSS: https://developer.mozilla.org/en-US/docs/Web/CSS</li>
+<li>MDN Web Docs – JavaScript: https://developer.mozilla.org/en-US/docs/Web/JavaScript</li>
+<li>Scapy documentation: https://scapy.readthedocs.io/</li>
+<li>scikit-learn documentation: https://scikit-learn.org/stable/</li>
+</ul><h2 id="appendix-a-suggested-implementation-milestones">Appendix A – Suggested implementation milestones</h2>
+<div class="table-wrap"><table><tr><th>Milestone</th><th>Deliverable</th></tr><tr><td>1. Mobile UI adaptation</td><td>Responsive dashboard and mobile navigation.</td></tr><tr><td>2. Android packaging</td><td>Capacitor Android project that installs and launches.</td></tr><tr><td>3. Demo validation</td><td>Working sample chart, demo port form, pause/resume and alert clearing.</td></tr><tr><td>4. Backend connection</td><td>Authenticated API returning network metrics and device/event data.</td></tr><tr><td>5. Monitoring integration</td><td>Authorised collector with documented scope and data handling.</td></tr><tr><td>6. AI evaluation</td><td>Documented model, test dataset, evaluation metrics and alert review process.</td></tr><tr><td>7. Release readiness</td><td>Security, usability, compatibility and performance test results.</td></tr></table></div>
+<h2 id="appendix-b-details-to-confirm-before-implementation">Appendix B – Details to confirm before implementation</h2>
+<ul><li>Target platform: Android only, or Android and iOS?</li>
+<li>Is the application for a college demonstration or for monitoring a real network?</li>
+<li>Will the monitoring data come from a laptop/server/gateway, or must the phone itself collect it?</li>
+<li>Is user login and cloud storage required?</li>
+<li>What devices and networks are within the authorised test scope?</li></ul></main>
+</div>
+<footer>AI Network Traffic Analyzer · Mobile Application Conversion Report</footer>
+</body>
+</html>
